@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="1.png">
+  <title>unclick+</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #105666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Tahoma";
+      font-style: normal;
+      color: #FFA6E7;
+      cursor: pointer;
+      padding: 20px;
+    }
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+    img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    p {
+      margin-top: 10px;
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body onclick="changeVibe()">
+  <div class="container">
+<img id="vibeImage" src="2.png" alt="vibe image" />
+    <h1 id="phrase"> <3 </h1>
+  </div>
+  <script>
+    const phrases = [
+      "Gracias por amarme y tratar de entenderme,\n\n espero poder hacer las cosas\nmás fáciles para los dos\ny no agotarte",
+    "Te quiero siempre conmigo",
+    "Feliz 1er mes, novioooooo",
+    "Te quiero besar por 957384924920495782942DIAS",
+    "Quiero que seas mi 11:11 toda la vida"
+    ];
+    const images = [
+      "1.png",
+      "2.png",
+      "3.png",
+      "4.jpg",
+      "5.png",
+      "6.png"
+    ];
+    let phraseIndex = 0;
+    let imageIndex = 0;
+    const phraseEl = document.getElementById("phrase");
+    const imageEl = document.getElementById("vibeImage");
+
+    function changeVibe() {
+      if (imageEl.style.display === "none" || imageEl.style.display === "") {
+        // mostrar imagen
+        imageEl.src = images[imageIndex];
+        imageEl.style.display = "block";
+        phraseEl.style.display = "none";
+        imageIndex = (imageIndex + 1) % images.length;
+      } else {
+        // mostrar texto
+        phraseEl.textContent = phrases[phraseIndex];
+        phraseEl.style.display = "block";
+        imageEl.style.display = "none";
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+    }
+  </script>
+</body>
+</html>
